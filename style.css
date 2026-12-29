@@ -193,6 +193,12 @@ footer li{margin-bottom:7px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.gal img{transition:none}}
 
+/* the course poster, capped so the small print stays readable */
+.poster{margin:0 auto;max-width:520px}
+.poster a{display:block;text-decoration:none}
+.poster img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(75,27,42,.16)}
+.poster figcaption{margin-top:10px;text-align:center;font-size:.9rem;color:var(--muted)}
+
 /* language switch */
 .bar .lang{display:inline-flex;align-items:center;font-size:.88rem;font-weight:600;line-height:1;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);border-radius:999px;padding:8px 13px;white-space:nowrap}
 .bar .lang:hover{background:rgba(255,255,255,.2);border-color:var(--gold-lt);color:#fff}
