@@ -33,10 +33,8 @@ document.addEventListener('DOMContentLoaded', function () {
       if (v('date')) lines.push('Date: ' + v('date'));
       if (v('message')) lines.push('', v('message'));
       var base = (v('what') === 'The Basic to Advanced Makeup Course') ? 'https://wa.me/918003832653?text=Hi%2C%20I%20want%20to%20join%20the%20January%20makeup%20course%20at%20Beauty%20Paradise%20Academy.%20Please%20share%20the%20fees%20and%20batch%20details.' : 'https://wa.me/918003832653?text=Hi%20Komal%2C%20I%20would%20like%20to%20book%20bridal%20makeup.%20My%20wedding%20date%20is%20___%20and%20the%20venue%20is%20___';
-      window.open(base + encodeURIComponent('
-
-' + lines.join('
-')), '_blank');
+      var nl = String.fromCharCode(10);
+      window.open(base + encodeURIComponent(nl + nl + lines.join(nl)), '_blank');
     });
   }
 });
