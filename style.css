@@ -209,14 +209,14 @@ footer li{margin-bottom:7px}
 .academy figcaption{margin-top:10px;text-align:center;font-size:.9rem;color:var(--muted)}
 
 /* facts read as information, not as controls */
-.facts{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 6px;padding:0}
-.facts>div{border-left:2px solid var(--gold);padding:0 22px 0 14px;margin:0 0 10px}
-.facts>div:first-child{padding-left:0;border-left:0}
-.facts dt{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 3px;line-height:1.2}
-.facts dd{margin:0;font-family:var(--serif);font-size:1.06rem;line-height:1.25;color:var(--wine);font-weight:600}
-.facts-dark>div{border-left-color:var(--gold-lt)}
-.facts-dark dt{color:rgba(255,255,255,.72)}
-.facts-dark dd{color:#fff}
+.spec{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 6px;padding:0;background:none;border:0}
+.spec>div{border-left:2px solid var(--gold);padding:0 22px 0 14px;margin:0 0 10px}
+.spec>div:first-child{padding-left:0;border-left:0}
+.spec dt{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 3px;line-height:1.2}
+.spec dd{margin:0;font-family:var(--serif);font-size:1.06rem;line-height:1.25;color:var(--wine);font-weight:600}
+.spec-dark>div{border-left-color:var(--gold-lt)}
+.spec-dark dt{color:rgba(255,255,255,.72)}
+.spec-dark dd{color:#fff}
 /* a secondary link, clearly not a button */
 .tlink{display:inline-flex;align-items:center;gap:7px;color:var(--wine);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);padding:2px 0}
 .tlink:hover{border-bottom-color:var(--wine)}
