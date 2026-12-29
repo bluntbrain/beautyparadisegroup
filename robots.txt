@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bluntbrain.github.io/beautyparadisegroup/sitemap.xml
+Sitemap: https://beautyparadisegroup.com/sitemap.xml
