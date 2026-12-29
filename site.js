@@ -14,6 +14,11 @@ document.addEventListener('DOMContentLoaded', function () {
       var thumb = s.currentSrc || s.src;
       var full = s.getAttribute('data-full') || s.src;
       img.style.backgroundImage = 'url("' + thumb + '")';
+      img.style.maxWidth = ''; img.style.maxHeight = '';
+      img.onload = function () {
+        img.style.maxWidth = Math.min(window.innerWidth, img.naturalWidth) + 'px';
+        img.style.maxHeight = Math.min(window.innerHeight, img.naturalHeight) + 'px';
+      };
       img.src = full;
       img.alt = s.alt;
       var pre = btns[(idx + 1) % btns.length].querySelector('img');
