@@ -230,7 +230,7 @@ footer li{margin-bottom:7px}
 .cat img,.hair img{transition:transform .5s ease}
 .btn-ghost:hover{background:#fff;border-color:var(--wine)}
 .btn-gold:hover{background:#5d2334}
-@media(max-width:699px){.bar{padding:9px 15px;gap:8px}.bar .btn{display:none}.lang{padding:7px 11px;font-size:.8rem}.menu-btn{padding:7px 12px;font-size:.82rem}}
+@media(max-width:699px){.bar{padding:9px 15px;gap:8px}.bar .btn{display:none}.lang{padding:7px 11px;font-size:.8rem}.menu-btn{padding:7px 12px;font-size:.82rem};body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
 
 /* language switch */
 .bar .lang{display:inline-flex;align-items:center;font-size:.88rem;font-weight:600;line-height:1;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);border-radius:999px;padding:8px 13px;white-space:nowrap}
