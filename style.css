@@ -199,6 +199,15 @@ footer li{margin-bottom:7px}
 .poster img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(75,27,42,.16)}
 .poster figcaption{margin-top:10px;text-align:center;font-size:.9rem;color:var(--muted)}
 
+/* short last rows centre instead of hanging left */
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.cats .cat{flex:0 0 calc(50% - 6px);margin:0}
+@media(min-width:700px){.cats .cat{flex:0 0 calc(25% - 9px)}}
+/* the academy photo */
+.academy{margin:22px auto 0;max-width:720px}
+.academy img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.academy figcaption{margin-top:10px;text-align:center;font-size:.9rem;color:var(--muted)}
+
 /* language switch */
 .bar .lang{display:inline-flex;align-items:center;font-size:.88rem;font-weight:600;line-height:1;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);border-radius:999px;padding:8px 13px;white-space:nowrap}
 .bar .lang:hover{background:rgba(255,255,255,.2);border-color:var(--gold-lt);color:#fff}
