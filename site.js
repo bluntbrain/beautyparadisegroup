@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (yr) yr.textContent = new Date().getFullYear();
 
   var lb = document.getElementById('lb');
-  var grids = [].slice.call(document.querySelectorAll('.gal'));
+  var grids = [].slice.call(document.querySelectorAll('.gal, .cats, .hair'));
   if (grids.length && lb) {
     var img = document.getElementById('lbImg');
     var btns = [].slice.call(grids[0].querySelectorAll('button'));
@@ -58,7 +58,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
     grids.forEach(function (g) {
       var gb = [].slice.call(g.querySelectorAll('button'));
-      gb.forEach(function (b, n) { b.addEventListener('click', function () { btns = gb; open(n); }); });
+      if (!gb.length) {
+        gb = [].slice.call(g.querySelectorAll('figure'));
+        gb.forEach(function (f) { f.setAttribute('tabindex','0'); f.setAttribute('role','button'); });
+      }
+      gb.forEach(function (b, n) {
+        b.addEventListener('click', function () { btns = gb; open(n); });
+        b.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btns = gb; open(n); }
+        });
+      });
     });
     document.getElementById('lbClose').addEventListener('click', function () { close(); });
     document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); paint(idx + 1); });
