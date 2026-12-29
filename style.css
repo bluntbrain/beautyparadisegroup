@@ -178,6 +178,6 @@ footer li{margin-bottom:7px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.gal img{transition:none}}
 
 /* language switch */
-.bar .lang{display:inline-flex;align-items:center;font-size:.88rem;font-weight:600;line-height:1;color:var(--wine);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 13px;white-space:nowrap}
-.bar .lang:hover{background:var(--sand);border-color:var(--gold)}
+.bar .lang{display:inline-flex;align-items:center;font-size:.88rem;font-weight:600;line-height:1;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);border-radius:999px;padding:8px 13px;white-space:nowrap}
+.bar .lang:hover{background:rgba(255,255,255,.2);border-color:var(--gold-lt);color:#fff}
 @media (max-width:520px){.bar .lang{padding:7px 10px;font-size:.82rem}}
