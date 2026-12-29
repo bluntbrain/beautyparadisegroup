@@ -33,9 +33,11 @@ p{margin:0 0 1em}
 header{position:sticky;top:0;z-index:40;background:var(--wine);border-bottom:2px solid var(--gold)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;max-width:var(--max);margin:0 auto}
 .brand{text-decoration:none;line-height:1.05;flex:none}
-.brand b{display:block;font-family:var(--serif);font-size:1.24rem;font-weight:600;letter-spacing:.04em;color:#fff}
+.brand b{display:block;font-family:var(--serif);font-size:clamp(.95rem,3.9vw,1.22rem);font-weight:600;letter-spacing:.03em;color:#fff;white-space:nowrap}
 .brand span{display:block;font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lt);margin-top:3px}
-.bar .btn{padding:9px 15px;font-size:.86rem;border-color:var(--gold);color:#fff;background:transparent}
+.bar .btn{padding:9px 14px;font-size:.84rem;border-color:var(--gold);color:#fff;background:transparent;white-space:nowrap}
+.hide-sm{display:none}
+@media(min-width:700px){.hide-sm{display:inline}}
 nav.main{display:none}
 .hero{position:relative;overflow:hidden;background:var(--wine)}
 .hero picture{display:block}
