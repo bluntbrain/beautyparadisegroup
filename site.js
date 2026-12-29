@@ -82,10 +82,16 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
       if (!v('name') || !v('phone')) { alert('Please add your name and phone number.'); return; }
-      var lines = ['Hi, I would like to enquire about ' + v('what') + '.', '', 'Name: ' + v('name'), 'Phone: ' + v('phone')];
-      if (v('date')) lines.push('Date: ' + v('date'));
+      var hi = (document.documentElement.lang || '').indexOf('hi') === 0;
+      var lines = hi
+        ? ['नमस्ते, मुझे ' + v('what') + ' के बारे में पूछना है।', '', 'नाम: ' + v('name'), 'फोन: ' + v('phone')]
+        : ['Hi, I would like to enquire about ' + v('what') + '.', '', 'Name: ' + v('name'), 'Phone: ' + v('phone')];
+      if (v('date')) lines.push((hi ? 'तारीख: ' : 'Date: ') + v('date'));
       if (v('message')) lines.push('', v('message'));
-      var base = (v('what') === 'The Basic to Advanced Makeup Course') ? 'https://wa.me/918003832653?text=Hi%2C%20I%20want%20to%20join%20the%20January%20makeup%20course%20at%20Beauty%20Paradise%20Academy.%20Please%20share%20the%20fees%20and%20batch%20details.' : 'https://wa.me/918003832653?text=Hi%20Komal%2C%20I%20would%20like%20to%20book%20bridal%20makeup.%20My%20wedding%20date%20is%20___%20and%20the%20venue%20is%20___';
+      var course = hi ? (v('what').indexOf('कोर्स') > -1) : (v('what') === 'The Basic to Advanced Makeup Course');
+      var base = course
+        ? (hi ? 'https://wa.me/918003832653?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%AC%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%9F%E0%A5%80%20%E0%A4%AA%E0%A5%88%E0%A4%B0%E0%A4%BE%E0%A4%A1%E0%A4%BE%E0%A4%87%E0%A4%9C%20%E0%A4%85%E0%A4%95%E0%A4%BE%E0%A4%A6%E0%A4%AE%E0%A5%80%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%A8%E0%A4%B5%E0%A4%B0%E0%A5%80%20%E0%A4%AE%E0%A5%87%E0%A4%95%E0%A4%85%E0%A4%AA%20%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%B8%20%E0%A4%9C%E0%A5%89%E0%A4%87%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AB%E0%A5%80%E0%A4%B8%20%E0%A4%94%E0%A4%B0%20%E0%A4%AC%E0%A5%88%E0%A4%9A%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%AD%E0%A5%87%E0%A4%9C%E0%A5%87%E0%A4%82%E0%A5%A4' : 'https://wa.me/918003832653?text=Hi%2C%20I%20want%20to%20join%20the%20January%20makeup%20course%20at%20Beauty%20Paradise%20Academy.%20Please%20share%20the%20fees%20and%20batch%20details.')
+        : (hi ? 'https://wa.me/918003832653?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%95%E0%A5%8B%E0%A4%AE%E0%A4%B2%20%E0%A4%9C%E0%A5%80%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%87%E0%A4%A1%E0%A4%B2%20%E0%A4%AE%E0%A5%87%E0%A4%95%E0%A4%85%E0%A4%AA%20%E0%A4%AC%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80%20%E0%A4%B6%E0%A4%BE%E0%A4%A6%E0%A5%80%20%E0%A4%95%E0%A5%80%20%E0%A4%A4%E0%A4%BE%E0%A4%B0%E0%A5%80%E0%A4%96%20___%20%E0%A4%B9%E0%A5%88%20%E0%A4%94%E0%A4%B0%20%E0%A4%B5%E0%A5%87%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A5%82%20___%20%E0%A4%B9%E0%A5%88%E0%A5%A4' : 'https://wa.me/918003832653?text=Hi%20Komal%2C%20I%20would%20like%20to%20book%20bridal%20makeup.%20My%20wedding%20date%20is%20___%20and%20the%20venue%20is%20___');
       var nl = String.fromCharCode(10);
       window.open(base + encodeURIComponent(nl + nl + lines.join(nl)), '_blank');
     });
