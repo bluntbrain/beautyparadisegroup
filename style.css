@@ -183,6 +183,28 @@ footer li{margin-bottom:7px}
 .bar .lang{display:inline-flex;align-items:center;font-size:.88rem;font-weight:600;line-height:1;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);border-radius:999px;padding:8px 13px;white-space:nowrap}
 .bar .lang:hover{background:rgba(255,255,255,.2);border-color:var(--gold-lt);color:#fff}
 @media (max-width:520px){.bar .lang{padding:7px 10px;font-size:.82rem}}
+
+/* mobile menu */
+.menu-btn{display:none;align-items:center;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;line-height:1}
+.menu-btn:hover{background:rgba(255,255,255,.2)}
+.menu-panel{display:none}
+@media (max-width:699px){
+  .menu-btn{display:inline-flex}
+  .menu-panel{position:absolute;left:0;right:0;top:100%;z-index:60;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(0,0,0,.10)}
+  .menu-panel.open{display:block}
+  .menu-panel a{display:block;padding:15px 20px;color:var(--wine);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+  .menu-panel a:last-child{border-bottom:0}
+  .menu-panel a[aria-current]{background:var(--sand)}
+}
+@media (min-width:700px){.menu-btn{display:none}}
+/* the map fills its frame */
+.map{display:flex}
+.map iframe{flex:1 1 auto;width:100%;height:100%;min-height:290px}
+/* the offer strip on phones */
+@media (max-width:520px){.announce{font-size:.76rem;line-height:1.45;padding:8px 12px}}
+.announce{overflow-wrap:anywhere}
+/* the viewer shows the thumbnail under the full image while it loads */
+.lb img{background-size:contain;background-repeat:no-repeat;background-position:center}
 /* client reviews */
 .quotes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .quotes blockquote{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
