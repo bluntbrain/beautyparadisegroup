@@ -208,6 +208,29 @@ footer li{margin-bottom:7px}
 .academy img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
 .academy figcaption{margin-top:10px;text-align:center;font-size:.9rem;color:var(--muted)}
 
+/* facts read as information, not as controls */
+.facts{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 6px;padding:0}
+.facts>div{border-left:2px solid var(--gold);padding:0 22px 0 14px;margin:0 0 10px}
+.facts>div:first-child{padding-left:0;border-left:0}
+.facts dt{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 3px;line-height:1.2}
+.facts dd{margin:0;font-family:var(--serif);font-size:1.06rem;line-height:1.25;color:var(--wine);font-weight:600}
+.facts-dark>div{border-left-color:var(--gold-lt)}
+.facts-dark dt{color:rgba(255,255,255,.72)}
+.facts-dark dd{color:#fff}
+/* a secondary link, clearly not a button */
+.tlink{display:inline-flex;align-items:center;gap:7px;color:var(--wine);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);padding:2px 0}
+.tlink:hover{border-bottom-color:var(--wine)}
+.tlink-light{color:#fff;border-bottom-color:var(--gold-lt)}
+.tlink-light:hover{border-bottom-color:#fff}
+/* nothing non-clickable should carry control chrome */
+.note{background:none;border:0;border-radius:0;padding:0;margin-top:26px;color:var(--muted);font-size:.92rem}
+.academy img{border:0}
+.hair figure{cursor:pointer}
+.cat button:hover img,.hair figure:hover img{transform:scale(1.03)}
+.cat img,.hair img{transition:transform .5s ease}
+.btn-ghost:hover{background:#fff;border-color:var(--wine)}
+.btn-gold:hover{background:#5d2334}
+
 /* language switch */
 .bar .lang{display:inline-flex;align-items:center;font-size:.88rem;font-weight:600;line-height:1;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);border-radius:999px;padding:8px 13px;white-space:nowrap}
 .bar .lang:hover{background:rgba(255,255,255,.2);border-color:var(--gold-lt);color:#fff}
