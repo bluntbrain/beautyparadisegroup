@@ -2,10 +2,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 
-  var gal = document.getElementById('gal'), lb = document.getElementById('lb');
-  if (gal && lb) {
+  var lb = document.getElementById('lb');
+  var grids = [].slice.call(document.querySelectorAll('.gal'));
+  if (grids.length && lb) {
     var img = document.getElementById('lbImg');
-    var btns = [].slice.call(gal.querySelectorAll('button'));
+    var btns = [].slice.call(grids[0].querySelectorAll('button'));
     var idx = 0, savedY = 0, pushed = false, lastFocus = null;
 
     function paint(n) {
@@ -55,8 +56,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (lb.classList.contains('open')) close(true);
     });
 
-    btns.forEach(function (b, n) {
-      b.addEventListener('click', function () { open(n); });
+    grids.forEach(function (g) {
+      var gb = [].slice.call(g.querySelectorAll('button'));
+      gb.forEach(function (b, n) { b.addEventListener('click', function () { btns = gb; open(n); }); });
     });
     document.getElementById('lbClose').addEventListener('click', function () { close(); });
     document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); paint(idx + 1); });
