@@ -183,3 +183,10 @@ footer li{margin-bottom:7px}
 .bar .lang{display:inline-flex;align-items:center;font-size:.88rem;font-weight:600;line-height:1;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);border-radius:999px;padding:8px 13px;white-space:nowrap}
 .bar .lang:hover{background:rgba(255,255,255,.2);border-color:var(--gold-lt);color:#fff}
 @media (max-width:520px){.bar .lang{padding:7px 10px;font-size:.82rem}}
+/* client reviews */
+.quotes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.quotes blockquote{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.quotes blockquote p{margin:0 0 12px;font-size:.97rem;line-height:1.6}
+.quotes blockquote .stars{color:var(--gold);letter-spacing:2px;font-size:1rem;margin-bottom:8px}
+.quotes blockquote footer{font-size:.86rem;color:var(--muted)}
+.quotes blockquote p:last-of-type{margin-bottom:12px}
