@@ -91,6 +91,10 @@ section{padding:clamp(42px,8vw,76px) 0}
 .look{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center}
 .look img{aspect-ratio:1/1;object-fit:cover;width:100%;height:auto}
 .look span{display:block;padding:9px 6px;font-family:var(--sans);font-weight:600;font-size:.95rem;color:var(--wine)}
+.hair{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.hair figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center}
+.hair img{aspect-ratio:3/4;object-fit:cover;width:100%;height:auto;display:block}
+.hair figcaption{padding:9px 8px;font-family:var(--sans);font-weight:600;font-size:.92rem;line-height:1.35;color:var(--wine)}
 .about{display:grid;gap:26px}
 .about .quote{font-family:var(--sans);font-weight:600;font-size:clamp(1.15rem,3.8vw,1.45rem);line-height:1.45;letter-spacing:-.01em;color:var(--wine);border-left:3px solid var(--gold);padding-left:18px;margin:0 0 20px}
 .imgs4{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -165,6 +169,7 @@ footer li{margin-bottom:7px}
   .svc{grid-template-columns:repeat(2,1fr)}
   .paths{grid-template-columns:1fr 1fr}
   .looks{grid-template-columns:repeat(4,1fr)}
+  .hair{grid-template-columns:repeat(3,1fr)}
   .gal{grid-template-columns:repeat(3,1fr);gap:12px}
   .about{grid-template-columns:1.1fr .9fr;align-items:center;gap:44px}
   .contact-grid{grid-template-columns:1fr 1fr;gap:40px}
