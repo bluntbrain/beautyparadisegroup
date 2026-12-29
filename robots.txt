@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beautyparadisegroup.netlify.app/sitemap.xml
