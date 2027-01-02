@@ -131,9 +131,20 @@ document.addEventListener('DOMContentLoaded', function () {
   var hi = (document.documentElement.lang || '').indexOf('hi') === 0;
   var WA_NUM = '918003832653';
 
+  // if a browser still holds an older cached stylesheet, leave the plain links alone
+  function hasSheetStyles() {
+    var probe = document.createElement('div');
+    probe.className = 'wa-sheet';
+    document.body.appendChild(probe);
+    var ok = window.getComputedStyle(probe).position === 'fixed';
+    document.body.removeChild(probe);
+    return ok;
+  }
+  var styled = hasSheetStyles();
+
   // the sticky WhatsApp button asks which service first, then opens a clean message
   var waBtn = document.querySelector('.dock a.wa');
-  if (waBtn) {
+  if (waBtn && styled) {
     var services = hi ? [
       ['ब्राइडल मेकअप', 'नमस्ते, मुझे ब्राइडल मेकअप के बारे में जानकारी चाहिए।'],
       ['एंगेजमेंट मेकअप', 'नमस्ते, मुझे एंगेजमेंट मेकअप के बारे में जानकारी चाहिए।'],
@@ -222,7 +233,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // the map frames show a loading state until Google paints them
-  [].slice.call(document.querySelectorAll('.map')).forEach(function (box) {
+  if (styled) [].slice.call(document.querySelectorAll('.map')).forEach(function (box) {
     var fr = box.querySelector('iframe');
     if (!fr) return;
     var ph = document.createElement('div');
