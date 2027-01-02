@@ -97,11 +97,28 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var mBtn = document.getElementById('menuBtn'), mPanel = document.getElementById('menuPanel');
   if (mBtn && mPanel) {
+    var mHead = document.querySelector('header');
+    // the panel is fixed, so it is pinned to the bottom edge of the sticky header
+    function placeMenu() {
+      var r = mHead ? mHead.getBoundingClientRect() : { bottom: 0 };
+      var top = Math.max(0, Math.round(r.bottom));
+      mPanel.style.top = top + 'px';
+      mPanel.style.maxHeight = Math.max(180, window.innerHeight - top - 8) + 'px';
+    }
     function setMenu(open, viaHistory) {
+      if (open) placeMenu();
       mPanel.classList.toggle('open', open);
       mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) { mPanel.dataset.pushed = '1'; try { history.pushState({ menu: 1 }, ''); } catch (e) {} }
-      else if (!viaHistory && mPanel.dataset.pushed === '1') { mPanel.dataset.pushed = ''; history.back(); }
+      if (open) {
+        window.addEventListener('scroll', placeMenu, { passive: true });
+        window.addEventListener('resize', placeMenu);
+        mPanel.dataset.pushed = '1';
+        try { history.pushState({ menu: 1 }, ''); } catch (e) {}
+      } else {
+        window.removeEventListener('scroll', placeMenu);
+        window.removeEventListener('resize', placeMenu);
+        if (!viaHistory && mPanel.dataset.pushed === '1') { mPanel.dataset.pushed = ''; history.back(); }
+      }
     }
     mBtn.addEventListener('click', function () { setMenu(!mPanel.classList.contains('open')); });
     mPanel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false, true); });
@@ -110,6 +127,118 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     window.addEventListener('popstate', function () { if (mPanel.classList.contains('open')) setMenu(false, true); });
   }
+
+  var hi = (document.documentElement.lang || '').indexOf('hi') === 0;
+  var WA_NUM = '918003832653';
+
+  // the sticky WhatsApp button asks which service first, then opens a clean message
+  var waBtn = document.querySelector('.dock a.wa');
+  if (waBtn) {
+    var services = hi ? [
+      ['ब्राइडल मेकअप', 'नमस्ते, मुझे ब्राइडल मेकअप के बारे में जानकारी चाहिए।'],
+      ['एंगेजमेंट मेकअप', 'नमस्ते, मुझे एंगेजमेंट मेकअप के बारे में जानकारी चाहिए।'],
+      ['पार्टी मेकअप', 'नमस्ते, मुझे पार्टी मेकअप के बारे में जानकारी चाहिए।'],
+      ['मेकअप कोर्स', 'नमस्ते, मुझे मेकअप कोर्स के बारे में जानकारी चाहिए।']
+    ] : [
+      ['Bridal makeup', 'Hi, I would like to know more about bridal makeup.'],
+      ['Engagement makeup', 'Hi, I would like to know more about engagement makeup.'],
+      ['Party makeup', 'Hi, I would like to know more about party makeup.'],
+      ['Makeup course', 'Hi, I would like to know more about the makeup course.']
+    ];
+    function waUrl(text) { return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(text); }
+
+    // a plain message for anyone without JavaScript, in place of the old blank template
+    waBtn.href = waUrl(hi ? 'नमस्ते, मुझे मेकअप के बारे में जानकारी चाहिए।' : 'Hi, I would like to know more about your makeup services.');
+    waBtn.setAttribute('aria-haspopup', 'dialog');
+
+    var sheet = document.createElement('div');
+    sheet.className = 'wa-sheet';
+    sheet.id = 'waSheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-label', hi ? 'किस सेवा के लिए मैसेज भेजें' : 'Which service do you need');
+
+    var card = document.createElement('div');
+    card.className = 'sheet';
+
+    var hd = document.createElement('h2');
+    hd.textContent = hi ? 'किस सेवा के लिए मैसेज भेजें?' : 'Which service do you need?';
+    var sub = document.createElement('p');
+    sub.textContent = hi ? 'एक चुनें, व्हाट्सऐप पर मैसेज तैयार मिलेगा।' : 'Pick one and the message is ready in WhatsApp.';
+    var list = document.createElement('ul');
+    services.forEach(function (svc) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = waUrl(svc[1]);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      var nm = document.createElement('span');
+      nm.textContent = svc[0];
+      var ar = document.createElement('span');
+      ar.className = 'arw';
+      ar.setAttribute('aria-hidden', 'true');
+      ar.textContent = '\u2192';
+      a.appendChild(nm);
+      a.appendChild(ar);
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'close';
+    closeBtn.textContent = hi ? 'बंद करें' : 'Close';
+
+    card.appendChild(hd);
+    card.appendChild(sub);
+    card.appendChild(list);
+    card.appendChild(closeBtn);
+    sheet.appendChild(card);
+    document.body.appendChild(sheet);
+
+    var waLast = null;
+    function openSheet() {
+      waLast = document.activeElement;
+      sheet.classList.add('open');
+      waBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      var first = list.querySelector('a');
+      if (first) first.focus();
+    }
+    function closeSheet() {
+      sheet.classList.remove('open');
+      waBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      if (waLast && waLast.focus) waLast.focus();
+    }
+    waBtn.addEventListener('click', function (e) { e.preventDefault(); openSheet(); });
+    closeBtn.addEventListener('click', closeSheet);
+    sheet.addEventListener('click', function (e) {
+      if (e.target === sheet) { closeSheet(); return; }
+      if (e.target.tagName === 'A' || (e.target.parentNode && e.target.parentNode.tagName === 'A')) closeSheet();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sheet.classList.contains('open')) { closeSheet(); }
+    });
+  }
+
+  // the map frames show a loading state until Google paints them
+  [].slice.call(document.querySelectorAll('.map')).forEach(function (box) {
+    var fr = box.querySelector('iframe');
+    if (!fr) return;
+    var ph = document.createElement('div');
+    ph.className = 'map-loading';
+    ph.setAttribute('aria-hidden', 'true');
+    var sp = document.createElement('span');
+    sp.className = 'map-spin';
+    var tx = document.createElement('span');
+    tx.textContent = hi ? 'नक्शा लोड हो रहा है…' : 'Loading the map…';
+    ph.appendChild(sp);
+    ph.appendChild(tx);
+    box.appendChild(ph);
+    function painted() { box.classList.add('loaded'); }
+    fr.addEventListener('load', painted);
+    try { if (fr.contentDocument && fr.contentDocument.readyState === 'complete') painted(); } catch (e) {}
+  });
 
   var form = document.getElementById('enquiry');
   if (form) {
