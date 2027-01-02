@@ -199,6 +199,7 @@ document.addEventListener('DOMContentLoaded', function () {
     closeBtn.className = 'close';
     closeBtn.textContent = hi ? 'बंद करें' : 'Close';
 
+    card.setAttribute('tabindex', '-1');
     card.appendChild(hd);
     card.appendChild(sub);
     card.appendChild(list);
@@ -212,8 +213,7 @@ document.addEventListener('DOMContentLoaded', function () {
       sheet.classList.add('open');
       waBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
-      var first = list.querySelector('a');
-      if (first) first.focus();
+      try { card.focus({ preventScroll: true }); } catch (e) { card.focus(); }
     }
     function closeSheet() {
       sheet.classList.remove('open');
@@ -225,7 +225,21 @@ document.addEventListener('DOMContentLoaded', function () {
     closeBtn.addEventListener('click', closeSheet);
     sheet.addEventListener('click', function (e) {
       if (e.target === sheet) { closeSheet(); return; }
-      if (e.target.tagName === 'A' || (e.target.parentNode && e.target.parentNode.tagName === 'A')) closeSheet();
+      var pick = e.target.closest ? e.target.closest('a') : null;
+      if (!pick || !sheet.contains(pick)) return;
+      e.preventDefault();
+      if (pick.dataset.busy === '1') return;
+      pick.dataset.busy = '1';
+      pick.classList.add('pressed');
+      var url = pick.href;
+      // the press shows first, then WhatsApp opens, still inside the tap
+      setTimeout(function () {
+        var win = null;
+        try { win = window.open(url, '_blank', 'noopener'); } catch (err) {}
+        if (!win) window.location.href = url;
+        closeSheet();
+        setTimeout(function () { pick.classList.remove('pressed'); pick.dataset.busy = ''; }, 260);
+      }, 200);
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && sheet.classList.contains('open')) { closeSheet(); }
